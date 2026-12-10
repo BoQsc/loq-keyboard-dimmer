@@ -1,0 +1,39 @@
+Source and research provenance
+
+The Python application was written for this project. It calls Windows HID and
+SetupAPI functions through ctypes and uses Tkinter for the interface. Python
+and Windows libraries are referenced at runtime and are not redistributed here.
+
+Public IT8176 protocol research was consulted, including source and reverse-
+engineering notes in:
+https://github.com/AMIRSRAD/Legion-Y540-Keyboard-Fix
+
+That repository had no declared project license when checked on 11 December
+2026. Its C source, disassembler script, decompiled code, firmware images and
+other research files are not included in this distribution. Its protocol
+observations provided an initial lead; exact keyboard firmware and live
+measurements established this tool's addresses. This was not a clean-room
+process: reference implementations and disassembly were inspected.
+
+The owner authorized examination of their keyboard. Its reported USB identity,
+firmware identity, relevant address roles and brightness behavior were checked
+directly. Two reads of the full 65,536-byte CODE address space matched, with
+SHA-256:
+5f3668468c723e466d2863aa0c42bcbb7a63f92836452595e6ab493670845999
+
+No firmware image or disassembly is included. The application stores only hashes
+of short firmware regions for compatibility verification. Its firmware reads
+are limited to those regions. The only permitted memory write is a one-byte
+write to the verified volatile brightness source at XDATA 0650. The output
+register at XDATA 1807 and preset byte at 0651 are read for verification.
+
+Tests on the owner's laptop confirmed source/output pairs 00/00, 05/05, 10/10,
+4D/4D and FF/FF. Duty 10 remained stable over a twenty-second test, and the
+owner confirmed it was steadily dimmer than native Low. These observations do
+not establish compatibility with every nominally identical keyboard.
+
+0BSD covers the included project code and original documentation to the extent
+the contributors hold relevant rights. It does not provide permission from
+external rights holders for their research code, firmware, schematics or
+trademarks, and contains no express patent-license provision. Acknowledging a
+reference is not permission to copy that reference's protected expression.
